@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "reviewStatus": "UNVERIFIED - confirm every phone number, address and website with the organisation before public launch, then set verified to true",
+    "notes": [
+      "states: 'Lagos', 'FCT', 'Rivers', or 'National' (shown for every state).",
+      "categories: which LegalCategory values the organisation is a fit for.",
+      "No phone numbers are stored yet on purpose. Add verified numbers to 'contact' once confirmed."
+    ]
+  },
+  "organizations": [
+    {
+      "id": "lac-national",
+      "name": "Legal Aid Council of Nigeria",
+      "focus": "Free legal aid in criminal matters and civil matters, including tenancy, labour and fundamental rights",
+      "contact": "legalaidcouncil.gov.ng",
+      "address": "Headquarters in Abuja, with offices in the states. Visit the website for your nearest office.",
+      "states": ["National"],
+      "categories": ["Tenancy", "Police", "Labour", "General"],
+      "verified": false
+    },
+    {
+      "id": "lagos-opd",
+      "name": "Lagos State Office of the Public Defender (OPD)",
+      "focus": "Free legal services for indigent persons: tenancy, civil and fundamental rights, criminal matters",
+      "contact": "lagosministryofjustice.org",
+      "address": "Lagos State Ministry of Justice, Alausa, Ikeja",
+      "states": ["Lagos"],
+      "categories": ["Tenancy", "Police", "General"],
+      "verified": false
+    },
+    {
+      "id": "fida-nigeria",
+      "name": "FIDA Nigeria (International Federation of Women Lawyers)",
+      "focus": "Free legal aid, mainly for women and children: family, employment, tenancy and rights abuses",
+      "contact": "fida.org.ng",
+      "address": "Branches in Lagos, Abuja (FCT) and Port Harcourt (Rivers). Contact your nearest branch.",
+      "states": ["Lagos", "FCT", "Rivers"],
+      "categories": ["Labour", "Tenancy", "General"],
+      "verified": false
+    },
+    {
+      "id": "nba-pro-bono",
+      "name": "Nigerian Bar Association (NBA) Human Rights and Pro Bono Committees",
+      "focus": "Pro bono lawyers for police and fundamental rights cases, and referrals for tenancy and labour",
+      "contact": "nigerianbar.org.ng",
+      "address": "Your nearest NBA branch office (for example Ikeja or Lagos Island, Abuja, Port Harcourt)",
+      "states": ["Lagos", "FCT", "Rivers"],
+      "categories": ["Police", "General", "Tenancy", "Labour"],
+      "verified": false
+    },
+    {
+      "id": "lagos-cmc",
+      "name": "Citizens' Mediation Centre (Lagos)",
+      "focus": "Free mediation of disputes between landlords and tenants, employers and workers, neighbours and families",
+      "contact": "lagosministryofjustice.org",
+      "address": "Lagos State Ministry of Justice, Alausa, Ikeja",
+      "states": ["Lagos"],
+      "categories": ["Tenancy", "Labour", "General"],
+      "verified": false
+    }
+  ]
+}

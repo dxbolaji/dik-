@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "reviewStatus": "UNREVIEWED - a Nigerian lawyer must check every provision against the official text before public launch",
+    "lastReviewed": null,
+    "notes": [
+      "jurisdiction is 'Federal' (applies everywhere), or a state key such as 'Lagos' or 'FCT'.",
+      "confidence 'high' means the section number and content are well established; 'medium' or 'low' means the section number or detail must be confirmed. The API appends '(verify)' to those section labels shown to users.",
+      "Set confidence to 'high' only after a lawyer has checked the entry against the primary text."
+    ]
+  },
+  "areas": {
+    "Tenancy": {
+      "description": "Landlord and tenant disputes: quit notices, notice periods, service of notices, and forceful eviction.",
+      "provisions": [
+        {
+          "id": "lagos-tenancy-s13",
+          "act": "Lagos State Tenancy Law 2011",
+          "jurisdiction": "Lagos",
+          "section": "Section 13",
+          "topic": "Notice to quit: minimum periods",
+          "summary": "A landlord must give a tenant written notice to quit before a tenancy can end. The minimum notice is 1 week for a tenant at will, 1 month for a monthly tenant, 3 months for a quarterly or half-yearly tenant, and 6 months for a yearly tenant.",
+          "confidence": "high"
+        },
+        {
+          "id": "lagos-tenancy-s17-19",
+          "act": "Lagos State Tenancy Law 2011",
+          "jurisdiction": "Lagos",
+          "section": "Sections 17-19",
+          "topic": "Proper service of notices",
+          "summary": "Notices under the Law must be in writing and properly served on the tenant. A notice that was not properly served, or that gives too short a period, can be challenged.",
+          "confidence": "low"
+        },
+        {
+          "id": "lagos-tenancy-s26",
+          "act": "Lagos State Tenancy Law 2011",
+          "jurisdiction": "Lagos",
+          "section": "Section 26",
+          "topic": "No forceful or self-help eviction",
+          "summary": "A landlord cannot force a tenant out by locking the premises, removing the tenant's belongings or using threats. Possession can only be recovered through the courts.",
+          "confidence": "medium"
+        },
+        {
+          "id": "fct-recovery-of-premises",
+          "act": "Recovery of Premises Act (applies in the FCT, Abuja)",
+          "jurisdiction": "FCT",
+          "section": "Notice and recovery provisions",
+          "topic": "Notice to quit and recovery of possession in the FCT",
+          "summary": "In the FCT a landlord must give a valid written notice to quit and then follow the court process before taking possession. Self-help eviction, such as locking out a tenant or removing belongings, is not a lawful way to recover premises.",
+          "confidence": "low"
+        }
+      ]
+    },
+    "Police": {
+      "description": "Arrest, detention, police stops, searches, and the rights of suspects.",
+      "provisions": [
+        {
+          "id": "constitution-s34",
+          "act": "Constitution of the Federal Republic of Nigeria 1999 (as amended)",
+          "jurisdiction": "Federal",
+          "section": "Section 34",
+          "topic": "Right to dignity of the human person",
+          "summary": "Every person has the right to respect for the dignity of their person. No one may be tortured or subjected to inhuman or degrading treatment.",
+          "confidence": "high"
+        },
+        {
+          "id": "constitution-s35-2-3",
+          "act": "Constitution of the Federal Republic of Nigeria 1999 (as amended)",
+          "jurisdiction": "Federal",
+          "section": "Section 35(2)-(3)",
+          "topic": "Right to personal liberty: reasons for arrest, silence and a lawyer",
+          "summary": "A person arrested has the right to remain silent or avoid answering questions until they have consulted a lawyer of their choice. They must be informed in writing, within 24 hours and in a language they understand, of the facts and grounds for the arrest or detention.",
+          "confidence": "high"
+        },
+        {
+          "id": "constitution-s35-4-5",
+          "act": "Constitution of the Federal Republic of Nigeria 1999 (as amended)",
+          "jurisdiction": "Federal",
+          "section": "Section 35(4)-(5)",
+          "topic": "Arraignment within a reasonable time",
+          "summary": "A person arrested on suspicion of a crime must be brought before a court within a reasonable time. That means within 1 day where there is a court within a 40 km radius, and within 2 days or such longer period as the court considers reasonable where there is not.",
+          "confidence": "high"
+        },
+        {
+          "id": "constitution-s37",
+          "act": "Constitution of the Federal Republic of Nigeria 1999 (as amended)",
+          "jurisdiction": "Federal",
+          "section": "Section 37",
+          "topic": "Right to private and family life",
+          "summary": "The privacy of citizens, their homes, correspondence and telephone conversations is protected. Taking or searching a person's phone without a lawful basis can be challenged as an interference with this right.",
+          "confidence": "high"
+        },
+        {
+          "id": "police-act-2020-s35",
+          "act": "Nigeria Police Act 2020",
+          "jurisdiction": "Federal",
+          "section": "Section 35",
+          "topic": "Duty to state the cause of arrest and notify next of kin",
+          "summary": "Police must inform a suspect of the reason for the arrest and allow the suspect's next of kin to be notified, at no cost to the suspect.",
+          "confidence": "low"
+        },
+        {
+          "id": "police-act-2020-s36",
+          "act": "Nigeria Police Act 2020",
+          "jurisdiction": "Federal",
+          "section": "Section 36",
+          "topic": "No arrest in place of another person",
+          "summary": "Police must not arrest a person in place of a suspect, for example by detaining a relative or friend until the suspect appears.",
+          "confidence": "low"
+        },
+        {
+          "id": "acja-2015-s7",
+          "act": "Administration of Criminal Justice Act (ACJA) 2015",
+          "jurisdiction": "Federal",
+          "section": "Section 7",
+          "topic": "Prohibition of arrest in lieu of a suspect",
+          "summary": "A person must not be arrested in place of a suspect. Police cannot detain a brother, parent, friend or neighbour to pressure the real suspect to come forward.",
+          "confidence": "high"
+        },
+        {
+          "id": "acja-2015-s8",
+          "act": "Administration of Criminal Justice Act (ACJA) 2015",
+          "jurisdiction": "Federal",
+          "section": "Section 8",
+          "topic": "Humane treatment; no arrest for a civil wrong",
+          "summary": "A suspect must be treated humanely, with respect for their dignity, and must not be handcuffed or restrained without good reason. A person must not be arrested merely for a civil wrong or breach of contract, such as an unpaid debt or a rent dispute.",
+          "confidence": "medium"
+        }
+      ]
+    },
+    "Labour": {
+      "description": "Employment disputes: written contracts, termination notice, unpaid wages, and dismissal.",
+      "provisions": [
+        {
+          "id": "labour-act-s7",
+          "act": "Nigerian Labour Act",
+          "jurisdiction": "Federal",
+          "section": "Section 7",
+          "topic": "Written terms of employment",
+          "summary": "Within 3 months of starting work, an employer must give the worker a written statement of the terms of employment, including pay and the notice required to end the job.",
+          "confidence": "high"
+        },
+        {
+          "id": "labour-act-s11",
+          "act": "Nigerian Labour Act",
+          "jurisdiction": "Federal",
+          "section": "Section 11",
+          "topic": "Notice to terminate employment",
+          "summary": "Unless the contract provides otherwise, the minimum notice to end a contract is 1 day if the worker has been employed for less than 3 months, 1 week if for 3 months to under 2 years, 2 weeks if for 2 years to under 5 years, and 1 month if for 5 years or more. An employer may instead pay wages in lieu of notice.",
+          "confidence": "high"
+        },
+        {
+          "id": "labour-act-wages",
+          "act": "Nigerian Labour Act",
+          "jurisdiction": "Federal",
+          "section": "Part I (wages)",
+          "topic": "Payment of earned wages",
+          "summary": "Wages that a worker has already earned are owed by the employer and must be paid in naira. Being dismissed or told to leave does not cancel wages already earned, and deductions are only allowed in the cases the Act permits.",
+          "confidence": "low"
+        },
+        {
+          "id": "labour-act-s91",
+          "act": "Nigerian Labour Act",
+          "jurisdiction": "Federal",
+          "section": "Section 91 (definition of 'worker')",
+          "topic": "Who the Act protects",
+          "summary": "The Act protects 'workers'. People in administrative, executive, technical or professional roles are generally outside the definition, so their rights depend mainly on their contract and the general law.",
+          "confidence": "medium"
+        }
+      ]
+    }
+  }
+}
