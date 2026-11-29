@@ -1,4 +1,5 @@
 // types/dike.ts
+// 🔒 SHARED CONTRACT.
 
 export type LanguageMode = "en" | "pidgin";
 export type LegalCategory = "Tenancy" | "Police" | "Labour" | "General";
