@@ -17,7 +17,7 @@ dist/
 # Local secrets & environment variables
 .env*
 !.env.example
-.env.local
+
 
 # Debug & log files
 npm-debug.log*
