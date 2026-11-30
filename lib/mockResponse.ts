@@ -1,7 +1,7 @@
 import type { AnalyzeRequest, AnalyzeResponse, LegalAidOrg, UserProfile } from "../types/dike";
 
 /** Flip to false once /api/analyze and /api/verify-nin are live. */
-export const USE_MOCK = true;
+export const USE_MOCK = false;
 
 // DEMO PLACEHOLDERS. Section numbers, phone numbers and addresses below are not verified.
 // Real output must come from data/laws.json and data/legalAid.json via the API.

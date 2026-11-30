@@ -37,7 +37,8 @@ const MODEL =
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const GEMINI_URL = (model: string) =>
   `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-const REQUEST_TIMEOUT_MS = 50_000;
+const REQUEST_TIMEOUT_MS = 25_000; // per attempt; two attempts must fit inside maxDuration (60s)
+const RETRY_STATUSES = new Set([500, 502, 503, 504]);
 
 const MAX_QUERY_CHARS = 4_000;
 const MAX_IMAGE_BASE64_CHARS = 6_500_000; // ~4.8 MB of image data
@@ -354,20 +355,26 @@ function callModel(system: string, content: ContentBlock[]): Promise<unknown> {
 }
 
 async function postJson(url: string, headers: Record<string, string>, body: unknown): Promise<Response> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "content-type": "application/json", ...headers },
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
-    if (!res.ok) throw new Error(`LLM API responded ${res.status}`);
-    return res;
-  } finally {
-    clearTimeout(timer);
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...headers },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      if (res.ok) return res;
+      lastStatus = res.status;
+      if (!RETRY_STATUSES.has(res.status)) break; // 400, 401, 429 etc. will not improve on retry
+    } finally {
+      clearTimeout(timer);
+    }
+    if (attempt === 0) await new Promise((r) => setTimeout(r, 1000));
   }
+  throw new Error(`LLM API responded ${lastStatus}`);
 }
 
 async function callAnthropic(apiKey: string, system: string, content: ContentBlock[]): Promise<unknown> {

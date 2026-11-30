@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FileScan, FolderKanban, MapPin, Scale, Settings, ShieldAlert, type LucideIcon } from "lucide-react";
 
 export type Mode = "assistant" | "rights" | "cases" | "docs" | "aid";
@@ -28,9 +29,9 @@ export default function IconRail({
     <nav aria-label="Diké sections" className="no-print flex w-[60px] shrink-0 flex-col gap-3">
       <div className="flex flex-[3] flex-col items-center rounded-[28px] border border-[#D4D4D8] bg-[#F1F1F2] p-1.5">
         <div className="flex w-full flex-col items-center gap-1.5 rounded-[20px] bg-[#18181B] py-3 shadow-[0_8px_20px_rgba(0,0,0,0.18)]">
-          <span aria-hidden className="mb-2 font-serif text-xl leading-none text-white">
+          <Link href="/" title="Diké home" aria-label="Diké home" className="mb-2 font-serif text-xl leading-none text-white">
             D
-          </span>
+          </Link>
           {ITEMS.map(({ mode: m, label, Icon }) => {
             const active = m === mode;
             return (

@@ -11,6 +11,7 @@ import {
   Plus,
   Send,
   ShieldCheck,
+  Trash2,
   TriangleAlert,
 } from "lucide-react";
 import type { LanguageMode, UserProfile } from "../types/dike";
@@ -28,6 +29,8 @@ interface Props {
   activeCaseId: string | null;
   onOpenCase: (id: string) => void;
   onNewCase: () => void;
+  onDeleteCase: (id: string) => void;
+  onClearCases: () => void;
   filter: CaseFilter;
   onFilter: (f: CaseFilter) => void;
   onOpenProfile: () => void;
@@ -133,15 +136,22 @@ export default function ContextSidebar(p: Props) {
       <section className="flex min-h-[180px] flex-1 flex-col border-t border-zinc-200 pt-3">
         <div className="mb-2 flex items-center justify-between">
           <p className={label}>Case Evidence Vault</p>
-          <button
-            type="button"
-            onClick={p.onNewCase}
-            title="New case"
-            aria-label="New case"
-            className="grid h-6 w-6 place-items-center rounded-full text-zinc-500 hover:bg-white"
-          >
-            <Plus size={15} />
-          </button>
+          <div className="flex items-center gap-1">
+            {p.cases.length > 0 && (
+              <button type="button" onClick={p.onClearCases} className="rounded-full px-2 py-1 text-xs text-zinc-500 hover:bg-white hover:text-red-600">
+                Clear all
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={p.onNewCase}
+              title="New case"
+              aria-label="New case"
+              className="grid h-6 w-6 place-items-center rounded-full text-zinc-500 hover:bg-white"
+            >
+              <Plus size={15} />
+            </button>
+          </div>
         </div>
         <div className="flex-1 overflow-y-auto rounded-2xl border border-zinc-200 bg-white/60 p-2">
           {visible.length === 0 ? (
@@ -157,17 +167,26 @@ export default function ContextSidebar(p: Props) {
                 ];
                 return (
                   <li key={c.id}>
-                    <button
-                      type="button"
-                      onClick={() => p.onOpenCase(c.id)}
-                      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${
-                        open ? "bg-zinc-200/80" : "hover:bg-zinc-200/50"
-                      }`}
-                    >
-                      {open ? <FolderOpen size={15} className="shrink-0" /> : <Folder size={15} className="shrink-0" />}
-                      <span className="flex-1 truncate">{c.response.issueTitle}</span>
-                      <span className={badge}>{children.length}</span>
-                    </button>
+                    <div className={`group flex items-center rounded-lg ${open ? "bg-zinc-200/80" : "hover:bg-zinc-200/50"}`}>
+                      <button
+                        type="button"
+                        onClick={() => p.onOpenCase(c.id)}
+                        className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left text-sm"
+                      >
+                        {open ? <FolderOpen size={15} className="shrink-0" /> : <Folder size={15} className="shrink-0" />}
+                        <span className="flex-1 truncate">{c.response.issueTitle}</span>
+                        <span className={badge}>{children.length}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => p.onDeleteCase(c.id)}
+                        aria-label="Delete case"
+                        title="Delete case"
+                        className="mr-1 grid h-6 w-6 shrink-0 place-items-center rounded-md text-zinc-400 hover:bg-white hover:text-red-600 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
                     {open && (
                       <ul className="ml-4 mt-0.5 space-y-0.5 border-l border-zinc-300 pl-2">
                         {children.map(({ key, Icon, text }) => (

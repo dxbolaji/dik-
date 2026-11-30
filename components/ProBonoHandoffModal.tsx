@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Loader2, MessageCircle, Phone, X } from "lucide-react";
+import { Check, Copy, Globe, Loader2, Mail, MessageCircle, Phone, X } from "lucide-react";
 import type { AnalyzeResponse, LegalAidOrg } from "../types/dike";
 import { stateCode, type Dispatch } from "../lib/vault";
-import { copyText, digitsOnly } from "../lib/utils";
+import { contactInfo, copyText, digitsOnly } from "../lib/utils";
 import { useToast } from "./Toast";
 
 interface Props {
@@ -32,7 +32,7 @@ export default function ProBonoHandoffModal({ org, data, identity, isAnonymous, 
   const [receipt, setReceipt] = useState<Dispatch | null>(null);
   const { show, node } = useToast();
   const sending = phase === "sending";
-  const tel = org.contact.replace(/[^\d+]/g, "");
+  const contact = contactInfo(org.contact);
 
   function confirm() {
     setPhase("sending");
@@ -148,21 +148,28 @@ export default function ProBonoHandoffModal({ org, data, identity, isAnonymous, 
                 {receipt.callback && <p className="mt-3 text-xs text-zinc-500">Callback: {receipt.callback}</p>}
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-2">
-                <a href={`tel:${tel}`} className="flex items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] py-3 text-sm font-medium hover:bg-zinc-50">
-                  <Phone size={15} /> Call now
-                </a>
+              <div className={`mt-5 grid gap-2 ${contact.kind === "phone" ? "grid-cols-2" : "grid-cols-1"}`}>
                 <a
-                  href={`https://wa.me/${digitsOnly(org.contact)}`}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={contact.href}
+                  {...(contact.kind === "web" ? { target: "_blank", rel: "noreferrer" } : {})}
                   className="flex items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] py-3 text-sm font-medium hover:bg-zinc-50"
                 >
-                  <MessageCircle size={15} /> WhatsApp
+                  {contact.kind === "phone" ? <Phone size={15} /> : contact.kind === "email" ? <Mail size={15} /> : <Globe size={15} />}
+                  {contact.kind === "phone" ? "Call now" : contact.kind === "email" ? "Send email" : "Visit website"}
                 </a>
+                {contact.kind === "phone" && (
+                  <a
+                    href={`https://wa.me/${digitsOnly(org.contact)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-xl border border-[#D4D4D8] py-3 text-sm font-medium hover:bg-zinc-50"
+                  >
+                    <MessageCircle size={15} /> WhatsApp
+                  </a>
+                )}
               </div>
               <p className="mt-4 text-xs text-zinc-500">
-                Prototype: dispatch is simulated and saved on this device only. In an emergency, call the office directly.
+                Prototype: dispatch is simulated and saved on this device only. In an emergency, contact the office directly.
               </p>
               <button type="button" onClick={onClose} className="mt-4 w-full rounded-xl bg-[#18181B] py-3 text-sm font-medium text-white hover:bg-zinc-800">
                 Done

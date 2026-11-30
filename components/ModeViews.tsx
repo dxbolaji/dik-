@@ -1,10 +1,11 @@
 "use client";
 
-import { Banknote, Copy, Home, MapPin, Phone, ShieldAlert, UserX, type LucideIcon } from "lucide-react";
+import { Banknote, Copy, Home, MapPin, ShieldAlert, UserX, type LucideIcon } from "lucide-react";
 import type { LegalAidOrg } from "../types/dike";
 import type { PromptKey } from "../lib/prompts";
 import type { CaseRecord } from "../lib/vault";
 import { copyText } from "../lib/utils";
+import ContactLink from "./ContactLink";
 import { useToast } from "./Toast";
 
 const card = "rounded-2xl border border-[#D4D4D8] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]";
@@ -83,9 +84,7 @@ export function AidView({ cases, onStart }: { cases: CaseRecord[]; onStart: () =
         <div key={o.name} className={card}>
           <p className="font-medium">{o.name}</p>
           <p className="text-xs text-zinc-500">{o.focus}</p>
-          <p className="mt-3 flex items-center gap-2 text-sm">
-            <Phone size={14} /> {o.contact}
-          </p>
+          <ContactLink contact={o.contact} className="mt-3" />
           <p className="mt-1 flex items-start gap-2 text-sm text-zinc-600">
             <MapPin size={14} className="mt-0.5 shrink-0" /> {o.address}
           </p>

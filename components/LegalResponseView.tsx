@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Check, Copy, FileText, MapPin, Phone, Printer, TriangleAlert } from "lucide-react";
+import { Check, Copy, FileText, MapPin, Printer, TriangleAlert } from "lucide-react";
 import type { AnalyzeResponse, LegalAidOrg } from "../types/dike";
 import type { Dispatch } from "../lib/vault";
 import { copyText } from "../lib/utils";
+import ContactLink from "./ContactLink";
 import { useToast } from "./Toast";
 
 interface Props {
@@ -151,9 +152,7 @@ export default function LegalResponseView({ data, identity, fileName, thumb, dis
               <div key={o.name} className={`${card} flex flex-col`}>
                 <p className="font-medium">{o.name}</p>
                 <p className="text-xs text-zinc-500">{o.focus}</p>
-                <p className="mt-3 flex items-center gap-2 text-sm">
-                  <Phone size={14} className="shrink-0" /> {o.contact}
-                </p>
+                <ContactLink contact={o.contact} className="mt-3" />
                 <p className="mt-1 flex items-start gap-2 text-sm text-zinc-600">
                   <MapPin size={14} className="mt-0.5 shrink-0" /> {o.address}
                 </p>
