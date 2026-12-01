@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUp, Info, Loader2, Menu, Paperclip, X } from "lucide-react";
+import { ArrowUp, Info, Loader2, Menu, Paperclip, TriangleAlert, X } from "lucide-react";
 import "../../components/print.css";
 import type { AnalyzeRequest, AnalyzeResponse, LanguageMode, LegalAidOrg, UserProfile } from "../../types/dike";
 import { analyze } from "../../lib/api";
@@ -347,6 +347,11 @@ export default function Page() {
         <p className="no-print mx-6 mb-4 flex items-center gap-2 rounded-full bg-zinc-100 px-3 py-1.5 text-xs text-zinc-600">
           <Info size={13} className="shrink-0" /> Legal information grounded in Nigerian legislation — not formal legal representation.
         </p>
+        {USE_MOCK && (
+          <p className="no-print mx-6 -mt-2 mb-4 flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-900">
+            <TriangleAlert size={13} className="shrink-0" /> Demo mode: these are sample answers, not live legal analysis.
+          </p>
+        )}
 
         <div className="flex-1 overflow-y-auto">{body}</div>
 
